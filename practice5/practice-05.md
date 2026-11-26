@@ -56,6 +56,16 @@ node .\packages\coding-agent\dist\cli.js
 
 ![图 1 时序图](images/fig1-sequence.jpg)
 
+**时序图箭头对应的真实函数 / 语句：**
+
+| 阶段 | 源码文件 | 关键函数 / 行号 | 说明 |
+|---|---|---|---|
+| 交互层入口 | `packages/coding-agent/src/modes/interactive/interactive-mode.ts` | L3325 `onSubmit` 回调 | 编辑器回车触发，把用户输入交给 Agent |
+| Agent 循环入口 | `packages/agent/src/agent.ts` | L382 `async prompt()` | 接收用户消息，进入 agent 循环 |
+| 模型请求层 | `packages/ai/src/` | AI 包适配器 | 统一封装不同模型提供方的 API 调用，请求远端模型服务 |
+| read 工具执行 | `packages/coding-agent/src/core/tools/read.ts` | L3 `fsAccess` / `fsOpen` / `fsReadFile` | 底层用 Node.js `fs/promises` 做文件系统调用 |
+| 返回界面 | `packages/coding-agent/src/modes/interactive/interactive-mode.ts` | L3649 `message_update` / L3685 `message_end` | 订阅会话事件，增量渲染回复（update），完成时关闭光标（end） |
+
 ---
 
 ## B. 恢复上次会话 vs 新建会话
